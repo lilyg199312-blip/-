@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер ЕГЭ: Биология и Химия</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Экран загрузки -->
+        <div id="loading" class="screen active">
+            <div class="spinner"><i class="fas fa-atom"></i></div>
+            <p>Загрузка тренажера...</p>
+        </div>
+        
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen">
+            <div class="header">
+                <h1><i class="fas fa-flask"></i> Тренажер ЕГЭ</h1>
+                <p class="subtitle">Биология и Химия</p>
+            </div>
+            
+            <div class="user-info" id="user-info">
+                <!-- Данные пользователя подгрузятся из Telegram -->
+            </div>
+            
+            <div class="menu-options">
+                <button class="menu-btn biology" onclick="startSubject('biology')">
+                    <i class="fas fa-dna"></i> Биология
+                </button>
+                <button class="menu-btn chemistry" onclick="startSubject('chemistry')">
+                    <i class="fas fa-vial"></i> Химия
+                </button>
+                <button class="menu-btn stats" onclick="showStats()">
+                    <i class="fas fa-chart-line"></i> Статистика
+                </button>
+                <button class="menu-btn settings" onclick="showSettings()">
+                    <i class="fas fa-cog"></i> Настройки
+                </button>
+            </div>
+            
+            <div class="footer">
+                <p>Подготовка к ЕГЭ 2024</p>
+            </div>
+        </div>
+        
+        <!-- Экран выбора темы -->
+        <div id="topic-selection" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="backToMenu()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2 id="subject-title">Выберите тему</h2>
+            </div>
+            
+            <div class="topics-list" id="topics-list">
+                <!-- Список тем загрузится динамически -->
+            </div>
+        </div>
+        
+        <!-- Экран тестирования -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span id="progress-text">Вопрос 1/10</span>
+                </div>
+                
+                <div class="quiz-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timer">05:00</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <h3 id="question-text">Текст вопроса...</h3>
+                
+                <!-- Для вопросов с изображениями -->
+                <div class="question-image" id="question-image"></div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Варианты ответов загрузятся динамически -->
+                </div>
+            </div>
+            
+            <div class="quiz-controls">
+                <button class="control-btn hint" onclick="showHint()">
+                    <i class="fas fa-lightbulb"></i> Подсказка
+                </button>
+                <button class="control-btn submit" onclick="submitAnswer()" disabled>
+                    Ответить
+                </button>
+                <button class="control-btn skip" onclick="skipQuestion()">
+                    Пропустить
+                </button>
+            </div>
+        </div>
+        
+        <!-- Экран результатов -->
+<div id="results-screen" class="screen">
+            <div class="results-header">
+                <h2>Результаты теста</h2>
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <small>баллов</small>
+                </div>
+            </div>
+            
+            <div class="results-details">
+                <div class="result-item">
+                    <span>Правильные ответы:</span>
+                    <span id="correct-answers">0/10</span>
+                </div>
+                <div class="result-item">
+                    <span>Затраченное время:</span>
+                    <span id="time-spent">0:00</span>
+                </div>
+                <div class="result-item">
+                    <span>Точность:</span>
+                    <span id="accuracy">0%</span>
+                </div>
+            </div>
+            
+            <div class="answers-review" id="answers-review">
+                <!-- Разбор ответов загрузится динамически -->
+            </div>
+            
+            <div class="results-controls">
+                <button class="control-btn retry" onclick="retryTest()">
+                    <i class="fas fa-redo"></i> Пройти еще раз
+                </button>
+                <button class="control-btn menu" onclick="backToMenu()">
+                    <i class="fas fa-home"></i> В меню
+                </button>
+                <button class="control-btn share" onclick="shareResults()">
+                    <i class="fas fa-share"></i> Поделиться
+                </button>
+            </div>
+        </div>
+        
+        <!-- Модальное окно подсказки -->
+        <div id="hint-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-lightbulb"></i> Подсказка</h3>
+                    <button class="close-modal" onclick="closeHint()">&times;</button>
+                </div>
+                <div class="modal-body" id="hint-content">
+                    <!-- Содержимое подсказки -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
